@@ -1,0 +1,4 @@
+model,runs,accuracy_mean,accuracy_std,balanced_accuracy_mean,balanced_accuracy_std,auc_mean,auc_std,f1_mean,f1_std,sensitivity_mean,sensitivity_std,specificity_mean,specificity_std
+edge_logreg,15,0.8833,0.0608,0.8833,0.0608,0.9586,0.0266,0.8861,0.0583,0.9083,0.0742,0.8583,0.0800
+population_gcn,15,0.9062,0.0472,0.9062,0.0472,0.9698,0.0287,0.9044,0.0475,0.8875,0.0588,0.9250,0.0588
+stats_logreg,15,0.6417,0.0834,0.6417,0.0834,0.6891,0.1121,0.6368,0.0896,0.6333,0.1105,0.6500,0.1077
