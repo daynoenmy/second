@@ -27,6 +27,8 @@ Primary dataset:
 - **ABIDE** functional-connectivity graphs.
 - Reason: public, widely used in brain graph learning, supported by many existing baselines.
 - Initial task: ASD vs control classification.
+- Download/preparation route: `src/prepare_abide_nilearn.py`, using `nilearn.datasets.fetch_abide_pcp`.
+- Default preprocessing choice: CPAC pipeline, CC200 ROI time series, correlation connectomes, quality-checked subjects only.
 
 Backup datasets:
 

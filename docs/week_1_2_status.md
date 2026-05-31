@@ -10,6 +10,9 @@ Date: 2026-05-31
   - `stats_logreg`
   - `edge_logreg`
   - `population_gcn`
+- Added the Nilearn ABIDE preparation path:
+  - `src/prepare_abide_nilearn.py`
+  - `requirements-abide.txt`
 - Generated a deterministic ABIDE-like smoke-test dataset.
 - Ran 5-fold x 3-repeat stratified cross-validation.
 - Saved summary and fold-level results.
@@ -27,6 +30,8 @@ These results are from synthetic ABIDE-like connectomes, not real ABIDE data. Th
 ## Files Produced
 
 - `src/brain_graph_baselines.py`: baseline runner.
+- `src/prepare_abide_nilearn.py`: ABIDE PCP downloader and connectome builder through Nilearn.
+- `requirements-abide.txt`: optional dependencies for the real ABIDE path.
 - `data/demo_abide_like.npz`: smoke-test data.
 - `data/demo_abide_like.metadata.json`: demo data generation metadata.
 - `results/week1_2_demo_results.csv`: mean/std result table.
@@ -48,6 +53,7 @@ This gives a usable baseline scaffold for the real ABIDE experiment.
 Before implementing the causal/counterfactual module:
 
 - prepare real ABIDE connectome matrices in the same `.npz` format
+- recommended command: `python -X utf8 src/prepare_abide_nilearn.py --data-dir data/abide_raw --out data/abide_connectomes.npz --pipeline cpac --atlas cc200 --connectivity correlation --quality-checked`
 - rerun the three baselines on real data
 - select one implementation base, likely `population_gcn`
 - add node/edge mask learning and counterfactual graph perturbation

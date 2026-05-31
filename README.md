@@ -34,13 +34,31 @@ Generate a deterministic ABIDE-like demo dataset and run the three baselines:
 & 'C:\Users\intma\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 src\brain_graph_baselines.py --make-demo --data data\demo_abide_like.npz --out results\week1_2_demo_results.csv
 ```
 
-Run the same baselines on a real connectome file:
+## ABIDE With Nilearn
+
+Install the optional ABIDE dependencies:
+
+```powershell
+& 'C:\Users\intma\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -m pip install -r requirements-abide.txt
+```
+
+Download ABIDE PCP through Nilearn, compute CC200 functional-connectivity graphs, and save them in the project `.npz` format:
+
+```powershell
+& 'C:\Users\intma\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 src\prepare_abide_nilearn.py --data-dir data\abide_raw --out data\abide_connectomes.npz --pipeline cpac --atlas cc200 --connectivity correlation --quality-checked
+```
+
+For a smaller download smoke test, add `--n-subjects 30`.
+
+Run the baselines on real ABIDE connectomes:
 
 ```powershell
 & 'C:\Users\intma\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 src\brain_graph_baselines.py --data data\abide_connectomes.npz --out results\abide_baseline_results.csv
 ```
 
-Pack real connectome matrices into the project format:
+## Manual Connectome Packing
+
+If you already have connectome matrices, pack them with a manifest:
 
 ```powershell
 & 'C:\Users\intma\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -X utf8 src\make_npz_from_manifest.py --manifest data\manifest.csv --out data\abide_connectomes.npz
